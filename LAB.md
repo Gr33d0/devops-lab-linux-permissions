@@ -22,6 +22,8 @@ Rui adds, calmly: *"And the deploy of 17:52 failed with `Permission denied`. The
 > - Prove the fix works with the verifier and by trying to break in as `intern`
 > - See, with your own eyes, why `chmod -R 777` is never the answer
 
+**Words in this story:** a *staging server* is a copy of the real (production) server, used to test before customers see anything. *Least privilege* means every user and program gets only the rights it needs, nothing more. *Credentials* are passwords and keys.
+
 **Time:** 90 min | **Cost:** free | **You need:** your Ubuntu environment (WSL on Windows, or your OrbStack machine on Mac) and `sudo`
 
 > [!NOTE]
