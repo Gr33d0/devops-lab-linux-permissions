@@ -48,10 +48,8 @@ chmod 644 $B/app/releases/v1/main.py
 #       Every file already inside logs/ (app.log, and any test files you create) must be clippy:devs with mode 664.
 # TODO
 
-chown clippy:devs $B/logs
+chown clippy:devs $B/logs $B/logs/*
 chmod 2775 $B/logs
-
-chown clippy:devs $B/logs/*
 chmod 664 $B/logs/*
 
 
