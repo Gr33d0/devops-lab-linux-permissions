@@ -12,7 +12,7 @@
 #       chmod -R / chown -R        the same, for a folder AND everything inside it (use with care)
 #   - After each block, run  sudo ./fix.sh  and then  sudo ./verify.sh  to see which checks turned green.
 
-set -euo pipefail   # stop at the first error, instead of carrying on and making things worse
+set -eu             # stop at the first error, instead of carrying on and making things worse
 B=/srv/clippy       # a short name for the folder, so the lines below stay readable
 chmod u-s,g-s "$B"
 # remove any setuid or setgid bits from the top folder, so we can start fresh
@@ -77,8 +77,12 @@ chown clippy:clippy $B/data
 chmod 700 $B/data
 
 # --- 7. backups/ and backups/dump ------------------------------------------------------
-# Goal: owner root, group root. dump must NOT be setuid any more (no 4 in front of its mode).
+# Goal: owner root, group root. dump must NOT be setuid any more (no 4 in front of its mode). dump é uma pasta
+
 # TODO
+chown root:root "$B/backups" "$B/backups/dump"
+chmod 750 "$B/backups"
+chmod 755 "$B/backups/dump"
 
 
 
